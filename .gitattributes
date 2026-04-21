@@ -1,0 +1,16 @@
+# Force LF for all text files
+* text=auto eol=lf
+
+# Explicitly binary files (no line ending conversion)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ttf binary
+*.otf binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.glb binary
+*.gltf binary
