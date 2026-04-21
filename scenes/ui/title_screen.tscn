@@ -1,0 +1,115 @@
+[gd_scene load_steps=8 format=3 uid="uid://d17sd5h03qmg1"]
+
+[ext_resource type="Texture2D" uid="uid://cou8in7ip3l6c" path="res://gfx/title/tree-3094982_1280.jpg" id="1_3k11p"]
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1_wo5xm"]
+[ext_resource type="FontFile" uid="uid://caawfaegt8oc5" path="res://fonts/alagard_by_pix3m-d6awiwp.ttf" id="2_5s4i8"]
+[ext_resource type="Theme" uid="uid://bjimtp212x1o6" path="res://themes/default_theme.tres" id="3_8rohe"]
+[ext_resource type="Script" path="res://scripts/title/Version Number.gd" id="4_4ig88"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hmqpt"]
+font = ExtResource("2_5s4i8")
+font_size = 40
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wfdml"]
+font = ExtResource("2_5s4i8")
+font_color = Color(1, 1, 0.0862745, 1)
+
+[node name="Title Screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wo5xm")
+
+[node name="Background Image" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3k11p")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Content" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Content/VBoxContainer"]
+layout_mode = 2
+text = "Legacy of the Ancient Questor"
+label_settings = SubResource("LabelSettings_hmqpt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer" type="MarginContainer" parent="Content/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/VBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Content/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button Menu" type="VBoxContainer" parent="Content/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="New Game" type="Button" parent="Content/VBoxContainer/HBoxContainer/Button Menu"]
+layout_mode = 2
+focus_mode = 0
+theme = ExtResource("3_8rohe")
+theme_override_font_sizes/font_size = 45
+text = "New Game"
+
+[node name="Load game Button" type="Button" parent="Content/VBoxContainer/HBoxContainer/Button Menu"]
+layout_mode = 2
+focus_mode = 0
+theme = ExtResource("3_8rohe")
+theme_override_font_sizes/font_size = 45
+text = "Load Game "
+
+[node name="Credits Button" type="Button" parent="Content/VBoxContainer/HBoxContainer/Button Menu"]
+layout_mode = 2
+focus_mode = 0
+theme = ExtResource("3_8rohe")
+theme_override_font_sizes/font_size = 45
+text = "Credits"
+
+[node name="Version Number" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -25.0
+offset_right = 129.0
+offset_bottom = -2.0
+grow_vertical = 0
+text = "Version: "
+label_settings = SubResource("LabelSettings_wfdml")
+vertical_alignment = 1
+script = ExtResource("4_4ig88")
+
+[connection signal="pressed" from="Content/VBoxContainer/HBoxContainer/Button Menu/New Game" to="." method="_on_new_game_pressed"]

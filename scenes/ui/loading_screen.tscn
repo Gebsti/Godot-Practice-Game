@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3 uid="uid://dse7dqdsu57wb"]
+
+[ext_resource type="Theme" uid="uid://bjimtp212x1o6" path="res://themes/default_theme.tres" id="1_4kjbq"]
+[ext_resource type="Script" path="res://scripts/ui/loading_screen.gd" id="1_5ka1c"]
+[ext_resource type="Texture2D" uid="uid://cowv2cqt5l4pf" path="res://gfx/ui/loading_frame.png" id="2_eorup"]
+[ext_resource type="Texture2D" uid="uid://cok3wxhm40q5g" path="res://gfx/ui/loading_bar.png" id="3_e1jmu"]
+
+[node name="Loading Screen" type="Control" node_paths=PackedStringArray("loadingBar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5ka1c")
+loadingBar = NodePath("CenterContainer/VBoxContainer/Loading Progress")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_4kjbq")
+theme_override_font_sizes/font_size = 30
+text = "Loading..."
+horizontal_alignment = 1
+
+[node name="Loading Progress" type="TextureProgressBar" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 25)
+layout_mode = 2
+nine_patch_stretch = true
+stretch_margin_left = 1
+stretch_margin_top = 1
+stretch_margin_right = 1
+stretch_margin_bottom = 1
+texture_over = ExtResource("2_eorup")
+texture_progress = ExtResource("3_e1jmu")

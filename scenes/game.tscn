@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://ngfywjg3o583"]
+
+[ext_resource type="Script" path="res://scripts/game/game.gd" id="1_rv11q"]
+
+[node name="Game" type="Node" node_paths=PackedStringArray("map")]
+script = ExtResource("1_rv11q")
+map = NodePath("Map")
+
+[node name="Map" type="Node" parent="." node_paths=PackedStringArray("map")]
+script = ExtResource("1_rv11q")
+map = NodePath(".")

@@ -1,0 +1,42 @@
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://bjimtp212x1o6"]
+
+[ext_resource type="FontFile" uid="uid://caawfaegt8oc5" path="res://fonts/alagard_by_pix3m-d6awiwp.ttf" id="1_c6teq"]
+[ext_resource type="Texture2D" uid="uid://dp2d4b4vvumta" path="res://gfx/ui/buttonSquare_brown.png" id="2_6ghft"]
+[ext_resource type="Texture2D" uid="uid://d2wgsuj8xlm7m" path="res://gfx/ui/buttonSquare_brown_pressed.png" id="3_qyj3t"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vonhd"]
+texture = ExtResource("2_6ghft")
+texture_margin_left = 7.0
+texture_margin_top = 4.0
+texture_margin_right = 7.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 0, 45, 49)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vhsxk"]
+texture = ExtResource("2_6ghft")
+texture_margin_left = 7.0
+texture_margin_top = 4.0
+texture_margin_right = 7.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 0, 45, 49)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ib37c"]
+texture = ExtResource("3_qyj3t")
+texture_margin_left = 7.0
+texture_margin_top = 4.0
+texture_margin_right = 7.0
+texture_margin_bottom = 4.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 0, 45, 45)
+
+[resource]
+Button/fonts/font = ExtResource("1_c6teq")
+Button/styles/hover = SubResource("StyleBoxTexture_vonhd")
+Button/styles/normal = SubResource("StyleBoxTexture_vhsxk")
+Button/styles/pressed = SubResource("StyleBoxTexture_ib37c")
+Label/fonts/font = ExtResource("1_c6teq")
