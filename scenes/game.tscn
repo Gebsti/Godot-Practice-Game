@@ -1,12 +1,18 @@
-[gd_scene load_steps=4 format=3 uid="uid://ngfywjg3o583"]
+[gd_scene load_steps=5 format=3 uid="uid://ngfywjg3o583"]
 
 [ext_resource type="Script" path="res://scripts/game/game.gd" id="1_rv11q"]
 [ext_resource type="Texture2D" uid="uid://bwj3pb7d8yy6a" path="res://gfx/ui/main_frame.png" id="2_v4n2t"]
 [ext_resource type="FontFile" uid="uid://caawfaegt8oc5" path="res://fonts/alagard_by_pix3m-d6awiwp.ttf" id="3_vej00"]
+[ext_resource type="Script" path="res://scripts/game/CommandProcessor.gd" id="4_tkfru"]
 
 [node name="Game" type="Node" node_paths=PackedStringArray("map")]
 script = ExtResource("1_rv11q")
 map = NodePath("Map")
+
+[node name="CommandProcessor" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+script = ExtResource("4_tkfru")
 
 [node name="Map" type="Node" parent="." node_paths=PackedStringArray("map")]
 script = ExtResource("1_rv11q")
@@ -44,3 +50,6 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_vej00")
 text = "Pass"
+
+[connection signal="timeout" from="CommandProcessor" to="CommandProcessor" method="_on_timeout"]
+[connection signal="pressed" from="UI/Left Panel/Command Menu/Pass Button" to="." method="_on_pass_button_pressed"]

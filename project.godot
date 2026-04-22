@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 
 Loader="*res://scripts/ui/loader.gd"
 GameManager="*res://scripts/game/GameManager.gd"
+CommandDispatcher="*res://scripts/game/commands/CommandDispatcher.gd"
 
 [display]
 
