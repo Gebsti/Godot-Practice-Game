@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://ngfywjg3o583"]
+[gd_scene load_steps=6 format=3 uid="uid://ngfywjg3o583"]
 
 [ext_resource type="Script" path="res://scripts/game/game.gd" id="1_rv11q"]
 [ext_resource type="Texture2D" uid="uid://bwj3pb7d8yy6a" path="res://gfx/ui/main_frame.png" id="2_v4n2t"]
 [ext_resource type="FontFile" uid="uid://caawfaegt8oc5" path="res://fonts/alagard_by_pix3m-d6awiwp.ttf" id="3_vej00"]
 [ext_resource type="Script" path="res://scripts/game/CommandProcessor.gd" id="4_tkfru"]
+[ext_resource type="Script" path="res://scripts/ui/Message Console.gd" id="5_kog47"]
 
 [node name="Game" type="Node" node_paths=PackedStringArray("map")]
 script = ExtResource("1_rv11q")
@@ -26,7 +27,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="UI"]
+[node name="Background Frame" type="TextureRect" parent="UI"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,20 +37,50 @@ grow_vertical = 2
 texture = ExtResource("2_v4n2t")
 stretch_mode = 2
 
-[node name="Left Panel" type="VBoxContainer" parent="UI"]
+[node name="Left Display" type="MarginContainer" parent="UI"]
 layout_mode = 0
 offset_left = 13.0
 offset_top = 14.0
 offset_right = 166.0
 offset_bottom = 216.0
 
-[node name="Command Menu" type="VBoxContainer" parent="UI/Left Panel"]
+[node name="Background" type="ColorRect" parent="UI/Left Display"]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Contents" type="VBoxContainer" parent="UI/Left Display"]
 layout_mode = 2
 
-[node name="Pass Button" type="Button" parent="UI/Left Panel/Command Menu"]
+[node name="Command Menu" type="VBoxContainer" parent="UI/Left Display/Contents"]
+layout_mode = 2
+
+[node name="Pass Button" type="Button" parent="UI/Left Display/Contents/Command Menu"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_vej00")
 text = "Pass"
 
+[node name="Message Console" type="MarginContainer" parent="UI" node_paths=PackedStringArray("scrollContainer", "messages")]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 231.0
+offset_right = 627.0
+offset_bottom = 345.0
+script = ExtResource("5_kog47")
+scrollContainer = NodePath("ScrollContainer")
+messages = NodePath("ScrollContainer/Messages")
+
+[node name="Background" type="ColorRect" parent="UI/Message Console"]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/Message Console"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Messages" type="VBoxContainer" parent="UI/Message Console/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="BROADCAST_COMMAND" from="CommandProcessor" to="UI/Message Console" method="_on_command"]
 [connection signal="timeout" from="CommandProcessor" to="CommandProcessor" method="_on_timeout"]
-[connection signal="pressed" from="UI/Left Panel/Command Menu/Pass Button" to="." method="_on_pass_button_pressed"]
+[connection signal="pressed" from="UI/Left Display/Contents/Command Menu/Pass Button" to="." method="_on_pass_button_pressed"]

@@ -16,15 +16,14 @@ func processCommand(command:Command):
 	stop()
 	
 	command.COMMAND_PROCESSED.connect(onCommandProcessed)
-	
-	BROADCAST_COMMAND.emit(command.getCommandText())
-	
+	emit_signal("BROADCAST_COMMAND", command.getCommandText())
 	command.exectute()
 
 
 func waitForCommand():
 	resumeWaiting = true
 	start()
+	CommandDispatcher.DISPLAY_COMMAND_PROMPT.emit()
 
 
 func pauseProcessor():

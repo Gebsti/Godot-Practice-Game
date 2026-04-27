@@ -40,3 +40,4 @@ Button/styles/hover = SubResource("StyleBoxTexture_u7vjh")
 Button/styles/normal = SubResource("StyleBoxTexture_3bqls")
 Button/styles/pressed = SubResource("StyleBoxTexture_m5cv5")
 Label/fonts/font = null
+RichTextLabel/fonts/normal_font = ExtResource("1_x3d2j")

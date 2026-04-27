@@ -6,6 +6,7 @@ class_name GameScreen
 
 func _ready():
 	map.add_child(load(GameManager.currentMapPath).instantiate())
+	CommandDispatcher.WAIT_FOR_COMMAND.emit()
 
 
 func _on_pass_button_pressed():

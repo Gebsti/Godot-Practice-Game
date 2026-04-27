@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://gefy8qqjv70y"]
+
+[ext_resource type="Theme" uid="uid://bjimtp212x1o6" path="res://themes/default_theme.tres" id="1_jlurm"]
+
+[node name="MessageLine" type="RichTextLabel"]
+theme = ExtResource("1_jlurm")
+text = "Enter Command:
+
+"
+fit_content = true
+scroll_active = false
